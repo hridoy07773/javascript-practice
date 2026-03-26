@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+
+<html>
+    <head>
+        <script src="https://cdn.jsdelivr.net/npm/axios@1.13.2/dist/axios.min.js"></script>
+
+    </head>
+    <body>
+        <div style="display:flex; justify-content: center; padding: 100px;">
+            <div id ="notes"; style="display: flexbox;justify-content: left;padding: 200px;">
+                loading...
+            </div>
+            <div>
+                <input  type="text" id="inputodo"/>
+                <button onclick="addTodo()">Submit</button> 
+    
+            </div>
+
+        </div>
+        <script>
+            async function addTodo(){
+                const addTo = await axios.post("http://localhost:3000/notes",{
+                    note : document.getElementById("inputodo").value
+                })
+                
+                 
+                //  show the todo in front end
+                const newtodos = document.createElement("div")
+                newtodos.innerHTML= document.getElementById("inputodo").value
+                document.getElementById("notes").appendChild(newtodos)
+
+
+
+                 document.getElementById("inputodo").value=""
+
+            }
+
+
+           async function getTOdo(){
+            // const response = await fetch("http://localhost:3000/notes");
+            // const json = await response.json()
+
+            // console.log(json.notes)
+             const response = await axios.get("http://localhost:3000/notes")
+             const notes = response.data.notes
+             document.getElementById("notes").innerHTML=""
+            for(let i =0;i<notes.length;i++){
+
+                const newNotes= document.createElement("div");
+                newNotes.innerHTML= notes[i]
+                document.getElementById("notes").appendChild(newNotes)
+
+            }
+             
+            }
+            getTOdo()
+        
+        
+        
+        
+        </script>
+        
+    </body>
+</html>
