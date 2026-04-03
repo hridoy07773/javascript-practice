@@ -39,4 +39,4 @@ app.get("/",function(req,res){
     res.sendFile("/home/hridoy/writing_codefrdiry/forntend/index.html")
 })
 
-app.listen(3000)
+app.listen(3002)
